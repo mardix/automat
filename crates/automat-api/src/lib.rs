@@ -73,12 +73,31 @@ fn build_cors_layer() -> CorsLayer {
 async fn public_docs() -> impl axum::response::IntoResponse {
     (
         [
-            (header::CONTENT_SECURITY_POLICY, "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'"),
+            (header::CONTENT_SECURITY_POLICY, "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'"),
             (header::X_CONTENT_TYPE_OPTIONS, "nosniff"),
             (header::CACHE_CONTROL, "no-cache"),
         ],
         axum::response::Html(include_str!(concat!(env!("OUT_DIR"), "/automat-docs.html"))),
     )
+}
+
+async fn docs_image(
+    axum::extract::Path(name): axum::extract::Path<String>,
+) -> Result<impl axum::response::IntoResponse, axum::http::StatusCode> {
+    let bytes: &'static [u8] = match name.as_str() {
+        "flows.png" => include_bytes!("../docs-assets/flows.png"),
+        "workflow-editor.png" => include_bytes!("../docs-assets/workflow-editor.png"),
+        "datastore.png" => include_bytes!("../docs-assets/datastore.png"),
+        _ => return Err(axum::http::StatusCode::NOT_FOUND),
+    };
+    Ok((
+        [
+            (header::CONTENT_TYPE, "image/png"),
+            (header::X_CONTENT_TYPE_OPTIONS, "nosniff"),
+            (header::CACHE_CONTROL, "no-cache"),
+        ],
+        bytes,
+    ))
 }
 
 /// Builds the main application router.
@@ -104,6 +123,7 @@ pub fn build_router(state: Arc<AppState>) -> Router {
     let router = Router::new()
         .route("/docs", axum::routing::get(public_docs))
         .route("/docs/", axum::routing::get(public_docs))
+        .route("/docs/assets/{name}", axum::routing::get(docs_image))
         .nest(
             "/api/v1",
             protected_api

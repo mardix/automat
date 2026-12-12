@@ -4,6 +4,26 @@ Automat is a self-hosted visual workflow builder. Connect APIs and services, sch
 
 This README is the project guide. The running service publishes the same guide as a public HTML page at `/docs`.
 
+## Screenshots
+
+### Flows
+
+Find and organize workflows by folder from the console.
+
+![Automat Flows console showing four workflows, folder filters, and search](crates/automat-api/docs-assets/flows.png)
+
+### Workflow editor
+
+Configure a trigger and connect it to the steps that fetch, reshape, and store data.
+
+![Automat workflow canvas with a four-step metrics workflow and the interval schedule inspector open](crates/automat-api/docs-assets/workflow-editor.png)
+
+### Datastore
+
+Inspect and edit the JSON values your workflows store between runs.
+
+![Automat Datastore showing three daily metrics entries stored by date](crates/automat-api/docs-assets/datastore.png)
+
 ## Quick start
 
 ### Standalone binary

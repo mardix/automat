@@ -85,7 +85,9 @@ fn build_docs() {
     };
     println!("cargo:rerun-if-changed={}", readme.display());
 
-    let source = fs::read_to_string(readme).expect("read Automat guide");
+    let source = fs::read_to_string(readme)
+        .expect("read Automat guide")
+        .replace("](crates/automat-api/docs-assets/", "](/docs/assets/");
     let template = fs::read_to_string(template).expect("read docs page template");
     let parser = pulldown_cmark::Parser::new_ext(&source, pulldown_cmark::Options::ENABLE_TABLES);
     let mut document = String::new();
