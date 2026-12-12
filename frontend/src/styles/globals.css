@@ -1,0 +1,100 @@
+/* Fonts: Inter / JetBrains Mono when installed locally, else the system
+   stack (tailwind.config.ts). No remote font CSS: the CSP only allows
+   same-origin styles, and the standalone binary must work offline. */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --ui-page: 248 250 252;
+  --ui-panel: 255 255 255;
+  --ui-surface: 241 245 249;
+  --ui-hover: 226 232 240;
+  --ui-raised: 203 213 225;
+  --ui-strong: 15 23 42;
+  --ui-text: 30 41 59;
+  --ui-secondary: 51 65 85;
+  --ui-muted: 71 85 105;
+  --ui-subtle: 88 104 124;
+  --ui-divider: 226 232 240;
+  --ui-line: 203 213 225;
+  --ui-input: 148 163 184;
+  --canvas: #f1f5f9;
+  --canvas-dots: #94a3b8;
+  --canvas-mask: rgb(241 245 249 / 0.8);
+  --code-accent: #334155;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --ui-page: 13 17 23;
+  --ui-panel: 22 28 37;
+  --ui-surface: 31 39 51;
+  --ui-hover: 51 65 85;
+  --ui-raised: 71 85 105;
+  --ui-strong: 248 250 252;
+  --ui-text: 226 232 240;
+  --ui-secondary: 203 213 225;
+  --ui-muted: 148 163 184;
+  --ui-subtle: 142 158 178;
+  --ui-divider: 30 41 59;
+  --ui-line: 51 65 85;
+  --ui-input: 71 85 105;
+  --canvas: #141a23;
+  --canvas-dots: #334155;
+  --canvas-mask: rgb(15 23 42 / 0.8);
+  --code-accent: #cbd5e1;
+}
+
+@layer base {
+  * {
+    @apply border-ui-line;
+  }
+
+  body {
+    @apply bg-ui-page text-ui-strong;
+  }
+}
+
+/* React Flow overrides - OUTSIDE @layer so they beat xyflow's styles */
+.react-flow__background {
+  background-color: var(--canvas) !important;
+}
+
+.react-flow__minimap {
+  background-color: rgb(var(--ui-panel)) !important;
+  border-radius: 8px;
+  border: 1px solid rgb(var(--ui-line));
+}
+
+.react-flow__controls {
+  background: rgb(var(--ui-panel)) !important;
+  border-radius: 8px;
+  border: 1px solid rgb(var(--ui-line)) !important;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgb(15 23 42 / 0.16);
+}
+
+.react-flow__controls-button {
+  background-color: rgb(var(--ui-panel)) !important;
+  border-color: rgb(var(--ui-line)) !important;
+  border-bottom: 1px solid rgb(var(--ui-line)) !important;
+  color: rgb(var(--ui-muted)) !important;
+  fill: rgb(var(--ui-muted)) !important;
+  width: 28px !important;
+  height: 28px !important;
+}
+
+.react-flow__controls-button:hover {
+  background-color: rgb(var(--ui-hover)) !important;
+  color: rgb(var(--ui-strong)) !important;
+  fill: rgb(var(--ui-strong)) !important;
+}
+
+.react-flow__controls-button svg {
+  fill: inherit !important;
+  max-width: 14px;
+  max-height: 14px;
+}

@@ -1,0 +1,47 @@
+services:
+  automat:
+    image: "${AUTOMAT_IMAGE:-ghcr.io/mardix/automat:latest}"
+    restart: unless-stopped
+    ports:
+      - "${AUTOMAT_PUBLIC_BIND:-0.0.0.0}:${AUTOMAT_PUBLIC_PORT:-7080}:7080"
+    environment:
+      AUTOMAT_PORT: "7080"
+      AUTOMAT_BIND: "0.0.0.0"
+      AUTOMAT_DB_URL: "${AUTOMAT_DB_URL:-sqlite:///app/data/automat.db?mode=rwc}"
+      AUTOMAT_DATA_DIR: "/app/data"
+      AUTOMAT_LOG_LEVEL: "${AUTOMAT_LOG_LEVEL:-info}"
+      AUTOMAT_JWT_SECRET: "${AUTOMAT_JWT_SECRET:-}"
+      AUTOMAT_VAULT_SECRET: "${AUTOMAT_VAULT_SECRET:-}"
+      AUTOMAT_RATE_LIMIT_API: "${AUTOMAT_RATE_LIMIT_API:-100}"
+      AUTOMAT_RATE_LIMIT_AUTH: "${AUTOMAT_RATE_LIMIT_AUTH:-20}"
+      AUTOMAT_RATE_LIMIT_HOOK: "${AUTOMAT_RATE_LIMIT_HOOK:-200}"
+      AUTOMAT_RATE_LIMIT_WINDOW: "${AUTOMAT_RATE_LIMIT_WINDOW:-60}"
+      AUTOMAT_CORS_ORIGINS: "${AUTOMAT_CORS_ORIGINS:-}"
+      AUTOMAT_HOOK_MAX_BODY_BYTES: "${AUTOMAT_HOOK_MAX_BODY_BYTES:-}"
+      AUTOMAT_HOOK_MAX_CONCURRENCY: "${AUTOMAT_HOOK_MAX_CONCURRENCY:-}"
+      AUTOMAT_HOOK_TIMEOUT_SECS: "${AUTOMAT_HOOK_TIMEOUT_SECS:-}"
+      # Session cookie only over HTTPS. Set false only to reach the app over
+      # plain HTTP from another machine (testing); see .env.example.
+      AUTOMAT_COOKIE_SECURE: "${AUTOMAT_COOKIE_SECURE:-true}"
+      AUTOMAT_ALLOW_SIGNUP: "${AUTOMAT_ALLOW_SIGNUP:-false}"
+      AUTOMAT_TRUST_PROXY: "${AUTOMAT_TRUST_PROXY:-false}"
+      AUTOMAT_TRUSTED_PROXIES: "${AUTOMAT_TRUSTED_PROXIES:-}"
+      # Outbound policy for flows; see .env.example.
+      AUTOMAT_EGRESS_POLICY: "${AUTOMAT_EGRESS_POLICY:-strict}"
+      AUTOMAT_EGRESS_ALLOW: "${AUTOMAT_EGRESS_ALLOW:-}"
+      AUTOMAT_EGRESS_MAX_RESPONSE_BYTES: "${AUTOMAT_EGRESS_MAX_RESPONSE_BYTES:-}"
+      AUTOMAT_DB_SQLITE_DIR: "${AUTOMAT_DB_SQLITE_DIR:-}"
+      AUTOMAT_DB_QUERY_TIMEOUT_SECS: "${AUTOMAT_DB_QUERY_TIMEOUT_SECS:-}"
+      AUTOMAT_DB_MAX_ROWS: "${AUTOMAT_DB_MAX_ROWS:-}"
+      AUTOMAT_PLUGIN_MAX_MEMORY_MB: "${AUTOMAT_PLUGIN_MAX_MEMORY_MB:-}"
+      AUTOMAT_PLUGIN_FUEL: "${AUTOMAT_PLUGIN_FUEL:-}"
+      AUTOMAT_PLUGIN_TIMEOUT_MS: "${AUTOMAT_PLUGIN_TIMEOUT_MS:-}"
+      AUTOMAT_PLUGIN_MAX_CONCURRENCY: "${AUTOMAT_PLUGIN_MAX_CONCURRENCY:-}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - automat_data:/app/data
+
+volumes:
+  automat_data:
+    name: "${AUTOMAT_DATA_VOLUME:-${COMPOSE_PROJECT_NAME:-automat}_automat_data}"

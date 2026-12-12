@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automat Documentation</title>
+  <style>
+    :root { color-scheme: light dark; --page: #f8fafc; --panel: #fff; --text: #172033; --muted: #475569; --line: #dbe3ec; --accent: #075c50; }
+    @media (prefers-color-scheme: dark) {
+      :root { --page: #121822; --panel: #1a2330; --text: #ecf1f6; --muted: #b4c0ce; --line: #364457; --accent: #91e4c9; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--text); font: 1rem/1.7 system-ui, sans-serif; }
+    header { background: var(--panel); border-bottom: 1px solid var(--line); }
+    nav, main { width: min(100% - 2rem, 54rem); margin: auto; }
+    nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: .9rem 0; }
+    nav strong { letter-spacing: -.025em; }
+    main { padding: 2.25rem 0 4rem; }
+    h1, h2, h3 { letter-spacing: -.035em; line-height: 1.2; }
+    h1 { font-size: clamp(2.35rem, 6vw, 3.6rem); margin: 0 0 1rem; }
+    h2 { border-top: 1px solid var(--line); margin: 2.75rem 0 .9rem; padding-top: 1.4rem; }
+    h3 { margin-top: 1.65rem; }
+    p, li { overflow-wrap: break-word; }
+    li + li { margin-top: .4rem; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    code { background: var(--panel); border: 1px solid var(--line); border-radius: .3rem; padding: .1rem .28rem; font-size: .9em; }
+    pre, table { background: var(--panel); border: 1px solid var(--line); border-radius: .55rem; }
+    pre { padding: 1rem; overflow: auto; }
+    pre code { border: 0; padding: 0; }
+    table { display: block; width: max-content; max-width: 100%; overflow-x: auto; border-spacing: 0; }
+    th, td { padding: .55rem .75rem; text-align: left; vertical-align: top; }
+    tbody td { border-top: 1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <header><nav aria-label="Documentation navigation"><strong>Automat Documentation</strong><a href="/">Open console</a></nav></header>
+  <main><!-- README --></main>
+</body>
+</html>
